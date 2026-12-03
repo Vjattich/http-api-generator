@@ -33,7 +33,7 @@ import javax.net.ssl.SSLSession;
 import org.openjdk.jmh.annotations.*;
 
 /**
- * Self-contained JMH benchmark & verification suite for BuildApi-generated clients.
+ * Self-contained JMH benchmark & verification suite for BuildClientApi-generated clients.
  *
  * <p>Run from repo root or benchmarks/jmh:
  * <pre>
@@ -46,7 +46,7 @@ import org.openjdk.jmh.annotations.*;
 @Warmup(iterations = 4, time = 1)
 @Measurement(iterations = 6, time = 1)
 @Fork(value = 3, jvmArgsAppend = {"-Xms256m", "-Xmx256m"})
-public class GeneratedApiBenchmark {
+public class GeneratedApiClientBenchmark {
     public static void main(String[] args) throws Exception {
         boolean checksOnly = args.length > 0 && "--checks-only".equals(args[0]);
         Path benchmark = (Files.isRegularFile(Path.of("catalog.http"))
@@ -59,7 +59,7 @@ public class GeneratedApiBenchmark {
             String javac = jdkBin.resolve("javac").toString();
             Path classes = Files.createDirectory(build.resolve("classes"));
             String libraries = repoRoot.resolve("lib").toString() + File.separator + "*";
-            String generator = repoRoot.resolve("BuildApi.java").toString();
+            String generator = repoRoot.resolve("BuildClientApi.java").toString();
 
             var compile = new ArrayList<>(List.of(javac,
                     "-encoding", "UTF-8", "-Xlint:all,-serial", "-Werror",
@@ -73,15 +73,15 @@ public class GeneratedApiBenchmark {
             }
             for (String client : List.of("CatalogApi.java", "PallyApi.java", "TelegramBotApi.java")) {
                 Path source = build.resolve(client);
-                Files.writeString(source, "package " + GeneratedApiBenchmark.class.getPackageName() + ";\n\n"
-                        + Files.readString(source));
+                Files.writeString(source, "package " + GeneratedApiClientBenchmark.class.getPackageName() + ";\n\n"
+                                          + Files.readString(source));
                 compile.add(source.toString());
             }
             run(compile);
 
             String cp = classes + File.pathSeparator + libraries;
             run(List.of(java, "-Dfile.encoding=UTF-8", "-classpath", cp,
-                    GeneratedApiBenchmark.class.getName() + "$Checks"));
+                    GeneratedApiClientBenchmark.class.getName() + "$Checks"));
             if (checksOnly) {
                 return;
             }

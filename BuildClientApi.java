@@ -38,7 +38,7 @@ private record EndpointFlags(boolean queryEncoder, boolean formBuffer, boolean j
 
 void main(String[] args) throws Exception {
     if (args.length < 1 || args.length > 2) {
-        throw new IllegalArgumentException("Usage: java BuildApi.java <file.http> [output-directory]");
+        throw new IllegalArgumentException("Usage: java BuildClientApi.java <file.http> [output-directory]");
     }
     String input = args[0].startsWith("--") ? args[0].substring(2) : args[0];
     Path source = Path.of(input);
@@ -2166,7 +2166,7 @@ private static Path resolveScriptSource() {
     if (launcherSource != null) {
         return Path.of(launcherSource);
     }
-    Path cwd = Path.of("BuildApi.java");
+    Path cwd = Path.of("BuildClientApi.java");
     if (Files.isRegularFile(cwd)) {
         return cwd;
     }
@@ -2175,7 +2175,7 @@ private static Path resolveScriptSource() {
         if (codeSource != null && codeSource.getLocation() != null) {
             Path dir = Path.of(codeSource.getLocation().toURI());
             for (Path cur = dir; cur != null; cur = cur.getParent()) {
-                Path candidate = cur.resolve("BuildApi.java");
+                Path candidate = cur.resolve("BuildClientApi.java");
                 if (Files.isRegularFile(candidate)) return candidate;
             }
         }

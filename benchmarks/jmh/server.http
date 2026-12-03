@@ -1,0 +1,16 @@
+### Payment done callback
+# @response
+POST https://urlurlich/ok
+Authorization: Bearer {{bearerToken}}
+Content-Type: application/x-www-form-urlencoded
+
+InvId={{InvId}}&OutSum={{OutSum}}&CurrencyIn=RUB&Commission= {{Commission}}&TrsId={{TrsId}}&Status={{Status}}&custom={{custom}}&AccountType={{AccountType}}&PayerPhone={{PayerPhone}}&BalanceAmount={{BalanceAmount}}&BalanceCurrency=RUB&SignatureValue={{SignatureValue}}
+
+
+### Payment fail callback
+# @response {"retryCode": {{code}}}
+POST https://urlurlich/fail
+Authorization: Bearer {{bearerToken}}
+Content-Type: application/x-www-form-urlencoded
+
+InvId={{InvId}}&OutSum={{OutSum}}&CurrencyIn=RUB&Commission= {{Commission}}&TrsId={{TrsId}}&Status={{Status}}&custom={{custom}}&AccountType={{AccountType}}&PayerPhone={{PayerPhone}}&BalanceAmount={{BalanceAmount}}&BalanceCurrency=RUB&SignatureValue={{SignatureValue}}

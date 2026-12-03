@@ -21,7 +21,7 @@ public class LoadTest {
         Path benchmark = (Files.isRegularFile(Path.of("httpbin.http"))
                 ? Path.of(".") : Path.of("benchmarks", "httpbin")).toAbsolutePath().normalize();
         ensureComposeRunning(benchmark);
-        Path generator = benchmark.resolve("../../BuildApi.java").normalize();
+        Path generator = benchmark.resolve("../../BuildClientApi.java").normalize();
         Path jdk = Path.of(System.getProperty("java.home"), "bin");
         run(jdk.resolve("java").toString(), "-Dfile.encoding=UTF-8", generator.toString(),
                 benchmark.resolve("httpbin.http").toString(), benchmark.toString());
