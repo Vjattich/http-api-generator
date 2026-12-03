@@ -1,0 +1,16 @@
+### Search
+GET https://example.invalid/items?q={{query}}&lang=en#results
+Accept: application/json
+
+### Items
+# @response {"items":[{"id":1234,"name":"item","enabled":true}]}
+GET https://example.invalid/items
+Accept: application/json
+
+### Create item
+# @response {"id":1234,"name":"item","note":"note"}
+POST https://example.invalid/categories/{{category}}/items
+Accept: application/json
+Content-Type: application/json
+
+{"name":"{{name}}","note":"{{note}}"}

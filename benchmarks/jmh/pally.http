@@ -1,0 +1,23 @@
+@bearerToken = benchmark-token
+@shopId = benchmark1
+
+
+# @timeout 20
+### Create link
+# @response {"success": "123", "pageLink": "link"}
+POST https://pal24.pro/api/v1/bill/create
+Authorization: Bearer {{bearerToken}}
+Accept: application/json
+Content-Type: application/x-www-form-urlencoded
+
+
+description=GTA IV&name=GTA IV&custom=GTA IV&order_id=GTA IV&amount=5&type=multi|normal&shop_id=benchmark1&currency_in=RUB&account_currency=RUB&payment_method=SBP&notification%5Bmail%5D=1
+
+### List payment links
+# @response (boolean success, List<ListPaymentLinksResponse.Bill> data, ListPaymentLinksResponse.Links links, ListPaymentLinksResponse.Meta meta)
+# @response Bill(String id, String status, String type, double amount, String currency_in, String created_at)
+# @response Links(String prev, String next)
+# @response Meta(String path, int per_page, String next_cursor, String prev_cursor)
+GET https://pal24.pro/api/v1/bill/search?per_page=10&shop_id={{shopId}}&cursor={{cursor}}
+Authorization: Bearer {{bearerToken}}
+Accept: application/json

@@ -1,0 +1,36 @@
+@botToken=1 ;instance
+
+### get updates
+# @response {"ok":true,"result":[{"update_id":1,"message":{"message_id":1,"chat":{"id":1},"text":"hello"},"callback_query":{"id":"example","message":{"message_id":1,"chat":{"id":1},"text":"hello"},"data":"example"}}]}
+POST https://api.telegram.org/bot{{botToken}}/getUpdates
+Content-Type: application/x-www-form-urlencoded
+
+offset={{updateOffset}}&timeout={{messageTimeout}}&allowed_updates={{allowedUpdates}}
+
+### send message
+# @response {"ok":true,"result":{"message_id":1,"chat":{"id":1},"text":"hello"}}
+POST https://api.telegram.org/bot{{botToken}}/sendMessage
+Content-Type: application/x-www-form-urlencoded
+
+chat_id={{chatId}}&text={{text}}&reply_markup={{replyMarkup}}
+
+###edit message text
+# @response {"ok":true,"result":{"message_id":1,"chat":{"id":1},"text":"hello"}}
+POST https://api.telegram.org/bot{{botToken}}/editMessageText
+Content-Type: application/x-www-form-urlencoded
+
+chat_id={{chatId}}&message_id={{messageId}}&text={{text}}&parse_mode=HTML&reply_markup={{replyMarkup}}
+
+###answer callback query
+# @response {"ok":true,"result":true}
+POST https://api.telegram.org/bot{{botToken}}/answerCallbackQuery
+Content-Type: application/x-www-form-urlencoded
+
+callback_query_id={{callbackQueryId}}
+
+### delete message
+# @response {"ok":true,"result":true}
+POST https://api.telegram.org/bot{{botToken}}/deleteMessage
+Content-Type: application/x-www-form-urlencoded
+
+chat_id={{chatId}}&message_id={{messageId}}

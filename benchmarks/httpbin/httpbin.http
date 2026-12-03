@@ -1,0 +1,19 @@
+@baseUrl = http://127.0.0.1:18080 ;instance
+
+### Search
+# @response {"args":{"page":["1"],"query":["sample"]}}
+GET {{baseUrl}}/get?query={{query}}&page={{page}}
+Accept: application/json
+
+### Submit event
+# @response {"method":"POST","json":{"event":"page_view","message":"sample"}}
+POST {{baseUrl}}/anything/events
+Accept: application/json
+Content-Type: application/json
+
+{"event":"{{event}}","message":"{{message}}"}
+
+### Read with delay
+# @response {"url":"http://127.0.0.1:18080/delay/0.025"}
+GET {{baseUrl}}/delay/0.025
+Accept: application/json

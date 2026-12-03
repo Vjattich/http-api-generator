@@ -1,0 +1,6 @@
+name: buildapi
+services:
+  httpbin:
+    image: ghcr.io/mccutchen/go-httpbin:2.26.0
+    ports:
+      - "127.0.0.1:${HTTPBIN_PORT:-18080}:8080"
